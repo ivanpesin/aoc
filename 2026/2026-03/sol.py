@@ -1,7 +1,6 @@
 import sys, itertools
 
 trees = { (x,y) for y, line in enumerate(open(sys.argv[1]).readlines()) for x, c in enumerate(line.strip()) if c == '#' }
-
 H, W = max(y for x,y in trees)+1, max(x for x,y in trees)+1
 
 p1 = p2 = 0
