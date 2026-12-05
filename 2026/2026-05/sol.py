@@ -25,6 +25,6 @@ def find_nums(part, screen, depth):
 
 for param in ((1, '0', 3), (2, '0', 0)):
     res = set()
-    find_nums(param[0], param[1], param[2])
+    find_nums(*param)
     print(f"p{param[0]}:", sum(res))
 
