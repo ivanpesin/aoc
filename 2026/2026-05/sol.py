@@ -14,17 +14,17 @@ def press(screen, button):
     elif button == "bksp":  screen = screen[:-1] if len(screen) > 1 else '0'
     return screen
 
-def find_nums(screen, depth, part):
+def find_nums(part, screen, depth):
     res.add(int(screen))
     if part == 1 and depth == 0: return
     for i in range(len(buttons)):
         nscreen = press(screen, buttons[i])
-        if          part == 1 and nscreen != screen: find_nums(nscreen, depth - 1, part)
+        if          part == 1 and nscreen != screen: find_nums(part, nscreen, depth - 1)
         elif len(nscreen) < 5 and nscreen != screen and int(nscreen) not in res:
-            find_nums(nscreen, depth, part)
+            find_nums(part, nscreen, depth)
 
 for param in ((1, '0', 3), (2, '0', 0)):
     res = set()
-    find_nums(param[1], param[2], int(param[0]))
+    find_nums(param[0], param[1], param[2])
     print(f"p{param[0]}:", sum(res))
 
