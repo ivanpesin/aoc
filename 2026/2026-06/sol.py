@@ -22,11 +22,6 @@ for p in grid:
         break
 
 # -- part 2
-def gprint(g, i=0):
-    for p in sorted(g, key=lambda q: tuple(reversed(g[q]))):
-        if g[p][1] != i: i = g[p][1]; print("")
-        print(f"{p:4} ", end="")
-
 cA, cB, cC, cD = sorted(corners, key=lambda p: distance(corners[0])[p])
 L, coord = distance(cA)[cB], {}
 for p in grid:
@@ -43,10 +38,7 @@ transforms = [
     lambda x, y: ( y,  x),
     lambda x, y: (-y, -x),
 ]
-
-if len(sys.argv) > 2: known, v = { '1': (11,20), '2': (10,22), '3': (12,20) }, '7'
-else:                 known, v = { '1': (47,30), '2': (29,59), '3': (56,35) }, '2026'
-
+known, v = { '1': (47,30), '2': (29,59), '3': (56,35) }, '2026'
 dxdy = lambda p: (ncoord[p][0]-known[p][0], ncoord[p][1]-known[p][1])
 
 for t in transforms:
