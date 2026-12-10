@@ -15,21 +15,20 @@ def bfs(grid, start):
     todo, seen, dist = collections.deque([(0,start)]), {start}, {start:0}
     while todo:
         d,p = todo.popleft()
-        for q in [ p-1j, p+1j, p-1, p+1 ]:
+        for q in ( p-1j, p+1j, p-1, p+1 ):
             if q in seen or grid[q] in '#': continue
             todo.append((d+1,q)); seen.add(q)
             dist[q]=d+1
     return dist
 
 def broadcast(grid, start, shelters):
-
     dist = {}
-    for shelter in shelters: dist |= bfs(grid, shelter)
+    for s in shelters: dist |= bfs(grid, s)
 
     order = 0
     todo, best = [(max(dist[p] for p in start), 0, order, start)], {start: 0}
     while todo:
-        dleft, d, _, pos = heapq.heappop(todo)
+        _, d, _, pos = heapq.heappop(todo)
 
         if d > best[pos]: continue
         if all(p in shelters for p in pos): return d
@@ -47,7 +46,6 @@ def broadcast(grid, start, shelters):
             dleft = max(dist[p] for p in npos)
             heapq.heappush(todo, (d+1 + dleft, d+1, order, npos))
     raise 
-
 
 
 part1, part2 = [], []
